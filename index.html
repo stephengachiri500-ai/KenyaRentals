@@ -13,8 +13,10 @@
 <style>
 :root {
   --gold: #d4af37;
-  --black: #080808;
-  --panel: #151515;
+  --purple: #32164d;
+  --purple-deep: #160d20;
+  --black: #120b18;
+  --panel: #1c1425;
   --muted: #c5c5c5;
 }
 
@@ -46,7 +48,7 @@ button, input, select {
 /* HEADER */
 
 header {
-  background: #080808;
+  background: var(--purple-deep);
   padding: 17px 5%;
   display: flex;
   justify-content: space-between;
@@ -89,11 +91,8 @@ nav a:hover {
 .hero {
   min-height: 540px;
   background:
-    linear-gradient(
-      rgba(0,0,0,.38),
-      rgba(0,0,0,.76)
-    ),
-    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800")
+    linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.76)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90")
     center 55% / cover no-repeat;
 
   display: flex;
@@ -237,6 +236,17 @@ nav a:hover {
   background: #222;
 }
 
+
+.category-collage {
+  width: 100%; height: 210px; display: grid; gap: 3px; overflow: hidden; background: #222;
+}
+.category-collage img { width: 100%; height: 100%; min-width: 0; min-height: 0; display: block; object-fit: cover; }
+.collage-transport { grid-template-columns: 1.7fr .8fr; grid-template-rows: 1fr 1fr; }
+.collage-transport img:first-child { grid-row: 1 / 3; }
+.collage-split { grid-template-columns: 1fr 1fr; }
+.category-photo { position: relative; margin: 0; }
+.image-credit { position: absolute; right: 6px; bottom: 7px; padding: 3px 6px; border-radius: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 10px; }
+.image-credit a { color: #fff; }
 .category-content {
   padding: 18px;
 }
@@ -284,7 +294,7 @@ nav a:hover {
 /* COUNTIES */
 
 .counties {
-  background: #121212;
+  background: var(--purple-deep);
   border-top: 1px solid #55451d;
   border-bottom: 1px solid #55451d;
   padding: 45px 5%;
@@ -321,11 +331,12 @@ nav a:hover {
 
 .advertise {
   text-align: center;
-  padding: 60px 20px;
+  padding: 60px 20px 54px;
   background: #151515;
   border-bottom: 1px solid var(--gold);
 }
 
+.advertise-content { max-width: 980px; margin: 0 auto; }
 .advertise h2 {
   color: var(--gold);
   font-size: 30px;
@@ -337,6 +348,19 @@ nav a:hover {
   margin: 0 auto 25px;
   color: #ddd;
 }
+.advertiser-fees { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:24px auto 16px; text-align:left; }
+.advertiser-fee-card { padding:17px 18px; border:1px solid #55451d; border-radius:9px; background:#101010; }
+.advertiser-fee-card strong { display:block; color:var(--gold); font-size:18px; margin-bottom:4px; }
+.advertiser-fee-card span { color:#ddd; font-size:14px; }
+.advertiser-payment-note { margin:12px auto 22px !important; padding:13px 16px; border-left:3px solid var(--gold); border-radius:5px; background:#101010; text-align:left; font-size:14px; }
+.advertiser-signin-button { min-width:250px; margin:0 auto 22px; }
+.advertiser-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:8px auto 0; text-align:left; }
+.advertiser-step { display:flex; gap:11px; align-items:flex-start; padding:14px; background:#101010; border:1px solid #333; border-radius:8px; }
+.advertiser-step b { flex:0 0 27px; width:27px; height:27px; display:grid; place-items:center; color:#080808; background:var(--gold); border-radius:50%; }
+.advertiser-step span { color:#e6e6e6; font-size:13px; line-height:1.45; }
+.listing-dashboard { text-align:left; }
+.listing-dashboard .listing-intro { margin:0; }
+.listing-toolbar > div { flex:1 1 380px; }
 
 /* VERIFICATION */
 
@@ -377,7 +401,7 @@ nav a:hover {
 /* FOOTER */
 
 footer {
-  background: #050505;
+  background: var(--purple-deep);
   border-top: 1px solid #55451d;
   padding: 27px 15px;
   text-align: center;
@@ -433,11 +457,13 @@ footer span {
     gap: 12px;
   }
 
-  .category-image {
+  .category-image,
+  .category-collage {
     height: 140px;
   }
 
-  .category-content {
+  
+.category-content {
     padding: 12px 9px;
   }
 
@@ -461,6 +487,123 @@ footer span {
     grid-column: auto;
   }
 }
+
+.auth-trigger, .auth-submit, .auth-toggle {
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+}
+.auth-trigger {
+  background: var(--purple);
+  color: var(--gold);
+  padding: 8px 13px;
+}
+.auth-trigger:hover, .auth-toggle:hover { background: #492467; }
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 4, 12, .82);
+}
+.auth-overlay.is-open { display: flex; }
+.auth-card {
+  width: min(100%, 440px);
+  position: relative;
+  padding: 28px;
+  background: var(--purple-deep);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.5);
+}
+.auth-card h2 { color: var(--gold); margin-bottom: 6px; }
+.auth-card p { color: #ddd; margin-bottom: 18px; }
+.auth-close {
+  position: absolute;
+  top: 10px;
+  right: 13px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+.auth-card label { display: block; color: #eee; margin: 12px 0 5px; }
+.auth-card input {
+  width: 100%;
+  padding: 11px 12px;
+  color: white;
+  background: #0d0812;
+  border: 1px solid #5b4271;
+  border-radius: 5px;
+}
+.auth-card input:focus { outline: 2px solid var(--gold); }
+.auth-submit {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  color: #130b1a;
+  background: var(--gold);
+}
+.auth-toggle {
+  margin-top: 12px;
+  padding: 8px 12px;
+  color: white;
+  background: transparent;
+}
+.auth-resend {
+  display: block;
+  margin-top: 10px;
+  padding: 6px 0;
+  color: var(--gold);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.auth-resend[hidden] { display: none !important; }
+#advertiserTermsConsent[hidden] { display:none !important; }
+#advertiserTermsConsent input[type="checkbox"] { width:auto; margin-right:6px; }
+.auth-resend:disabled { opacity: .65; cursor: wait; }
+.auth-message { min-height: 24px; margin-top: 12px; color: var(--gold) !important; }
+.auth-account { color: var(--gold); font-size: 13px; }
+.listing-section { padding: 54px 7%; color: #f6f0e6; background: #120d18; }
+.listing-section h2, .listing-dashboard h2 { color: var(--gold); margin-bottom: 10px; }
+.listing-intro { color: #d7cfda; margin: 0 0 22px; }
+.listing-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 18px; }
+.listing-card { overflow: hidden; border: 1px solid #493451; border-radius: 10px; background: #201629; }
+.listing-card img { width: 100%; height: 175px; object-fit: cover; background: #30233b; }
+.listing-card-body { padding: 16px; }
+.listing-card h3 { color: #fff; margin: 0 0 8px; }
+.listing-meta { color: var(--gold); font-size: 14px; margin: 0 0 10px; }
+.listing-description { color: #ded6e3; white-space: pre-wrap; }
+.listing-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.listing-actions button, .listing-secondary { border:1px solid var(--gold); border-radius:5px; padding:8px 12px; color:#fff; background:transparent; cursor:pointer; }
+.listing-dashboard { margin-top:26px; padding:22px; border:1px solid #493451; border-radius:10px; background:#1b1421; }
+.listing-dashboard[hidden], .listing-form[hidden], .listing-empty[hidden] { display:none !important; }
+.listing-toolbar { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:16px; }
+.listing-form { max-width:760px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0 24px; }
+.listing-form label { display:block; color:#eee; margin:0 0 5px; }
+.listing-form input, .listing-form select, .listing-form textarea { width:100%; padding:10px; color:#fff; background:#0d0812; border:1px solid #5b4271; border-radius:5px; font:inherit; }
+.listing-form textarea { min-height:105px; resize:vertical; }
+.listing-form .full { grid-column:1/-1; }
+.listing-form .auth-submit { grid-column:1/-1; }
+.listing-status { min-height:22px; color:var(--gold); }
+.listing-empty { color:#d7cfda; padding:18px 0; }
+.how-it-works { padding:48px 7%; color:#f6f0e6; background:#1b1421; }
+.how-it-works h2 { color:var(--gold); }
+.how-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin-top:22px; }
+.how-step { border:1px solid #493451; border-radius:10px; padding:18px; background:#201629; }
+.how-step h3 { color:var(--gold); margin-top:0; }
+.policy-note { color:#ded6e3; font-size:14px; }
+.listing-actions button[data-listing-action="booking-status"] { min-width:140px; }
+@media(max-width:600px) { .listing-form { grid-template-columns:1fr; } .listing-form .full { grid-column:auto; } .listing-section { padding-left:5%; padding-right:5%; } }
+@media(max-width:550px) { .auth-card { padding: 24px 18px; } }
 </style>
 </head>
 
@@ -478,8 +621,10 @@ KENYA<span>RENTALS</span>
 <a href="#home">Home</a>
 <a href="#categories">Categories</a>
 <a href="#counties">Counties</a>
+<a href="#how-it-works">How it works</a>
 <a href="#advertise">Advertise</a>
 <a href="#contact">Contact</a>
+<button type="button" class="auth-trigger" id="authOpen">Advertiser sign in</button>
 </nav>
 
 </header>
@@ -627,12 +772,7 @@ County selection is available for narrowing your search.
 data-category="transport"
 data-search="cars prado land cruiser suvs buses matatus motorcycles lorries trucks exhausters water tankers borehole drilling vehicles transport">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900"
-alt="Luxury motor vehicle"
-loading="lazy"
->
+<div class="category-collage collage-transport" aria-label="Matatu, Prado and Mercedes vehicles"><img src="https://images.unsplash.com/photo-1745438032897-f5b5ad5e2ce0?auto=format&fit=crop&w=900" alt="Kenyan matatu" loading="lazy"><img src="https://images.unsplash.com/photo-1650530579355-7ad9d4766043?auto=format&fit=crop&w=700" alt="Toyota Land Cruiser Prado" loading="lazy"><img src="https://images.unsplash.com/photo-1791926495199-d0a59c9835bf?auto=format&fit=crop&w=700" alt="Mercedes-Benz SUV" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -664,7 +804,7 @@ data-search="houses homes villas mansions luxury houses family homes holiday hou
 
 <img
 class="category-image"
-src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900"
+src="https://images.unsplash.com/photo-1671557938187-1bfbba4c3cfa?w=900"
 alt="Luxury residential property"
 loading="lazy"
 >
@@ -730,12 +870,7 @@ Explore Accommodation →
 data-category="aviation"
 data-search="aviation aircraft private jets helicopters charter flights planes aircraft rentals">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900"
-alt="Aircraft in flight"
-loading="lazy"
->
+<div class="category-collage collage-split" aria-label="Helicopters and private jets"><img src="https://images.unsplash.com/photo-1792838648351-5320de8fa3f5?auto=format&fit=crop&w=900" alt="Helicopters on an airport tarmac" loading="lazy"><img src="https://images.unsplash.com/photo-1772354789994-87ced36abb72?auto=format&fit=crop&w=900" alt="Private jet on an airport tarmac" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -764,12 +899,7 @@ Explore Aviation →
 data-category="construction"
 data-search="construction equipment cranes excavators bulldozers concrete mixers loaders rollers graders forklifts scaffolding machinery">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900"
-alt="Construction machinery at work"
-loading="lazy"
->
+<div class="category-collage collage-split" aria-label="Excavator and tractor construction equipment"><img src="https://images.unsplash.com/photo-1766595681352-b4ee9c682862?auto=format&fit=crop&w=900" alt="Excavator at a construction site" loading="lazy"><img src="https://images.unsplash.com/photo-1692229079911-74a28bf352da?auto=format&fit=crop&w=900" alt="Tractor at a construction site" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -798,12 +928,7 @@ Explore Equipment →
 data-category="construction"
 data-search="engineers architects construction workers builders contractors masons quantity surveyors technicians construction experts">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900"
-alt="Modern construction and engineering project"
-loading="lazy"
->
+<div class="category-collage collage-split" aria-label="Construction professionals"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900" alt="Black male engineer wearing a hard hat" loading="lazy"><img src="https://images.unsplash.com/photo-1581092570490-cc40829efaae?auto=format&fit=crop&w=900" alt="Female civil engineer in safety gear" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -832,12 +957,7 @@ Find Professionals →
 data-category="agriculture"
 data-search="agriculture farming tractors harvesters farm equipment ploughing irrigation agricultural machinery farm services">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
-alt="Agricultural farmland"
-loading="lazy"
->
+<div class="category-collage collage-split" aria-label="Farm tractors and agricultural machinery"><img src="https://images.unsplash.com/photo-1655048418279-7975b91529df?auto=format&fit=crop&w=900" alt="Combine harvester working across a farm field" loading="lazy"><img src="https://images.unsplash.com/photo-1781785162688-2a50338fe9a7?auto=format&fit=crop&w=900" alt="Tractor working in a field" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -866,12 +986,7 @@ Explore Agriculture →
 data-category="cleaning"
 data-search="cleaning cleaners domestic cleaning office cleaning commercial cleaning deep cleaning floor cleaning washing">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900"
-alt="Professional cleaning service"
-loading="lazy"
->
+<div class="category-collage collage-split" aria-label="African cleaner and shopping mall"><img src="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?auto=format&fit=crop&w=900" alt="African American woman mopping a clean interior" loading="lazy"><img src="https://images.unsplash.com/photo-1647474006866-ea73947d7795?auto=format&fit=crop&w=900" alt="Shopping mall interior" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -900,12 +1015,7 @@ Find Cleaning Services →
 data-category="security"
 data-search="private security guards bodyguards executive protection event security residential security corporate security patrol k9 dogs">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=900"
-alt="Private security personnel"
-loading="lazy"
->
+<figure class="category-photo"><img class="category-image" src="https://upload.wikimedia.org/wikipedia/commons/6/61/Agents_de_s%C3%A9curit%C3%A9_au_d%C3%A9fil%C3%A9_avec_les_chiens.jpg" alt="African men and women security personnel with German Shepherd dogs in Cameroon" loading="lazy"><figcaption class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Agents_de_s%C3%A9curit%C3%A9_au_d%C3%A9fil%C3%A9_avec_les_chiens.jpg">Photo: Happiraphael · CC BY-SA 4.0</a></figcaption></figure>
 
 <div class="category-content">
 
@@ -935,12 +1045,7 @@ Explore Security →
 data-category="tourism"
 data-search="tour guides safari guides tourism travel guides excursions sightseeing adventure tourism tour operators">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=900"
-alt="African wildlife safari"
-loading="lazy"
->
+<div class="category-collage collage-split" aria-label="Tourists and guides on African safari"><img src="https://images.unsplash.com/photo-1776773109742-ef7dcb0cf0d0?auto=format&fit=crop&w=900" alt="Tourists watching wildlife from a safari vehicle" loading="lazy"><img src="https://images.unsplash.com/photo-1785094209983-5f4040c201bc?auto=format&fit=crop&w=900" alt="Game drive in an African park" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -967,14 +1072,9 @@ Explore Tourism →
 
 <article class="category"
 data-category="professional"
-data-search="graphic designers designers digital services consultants photographers it technicians accountants business consultants professionals">
+data-search="professional technical services consultants it technicians accountants auditors business consultants translators professionals">
 
-<img
-class="category-image"
-src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"
-alt="Professional office environment"
-loading="lazy"
->
+<div class="category-collage collage-split" aria-label="African professionals working in an office"><img src="https://images.pexels.com/photos/3869649/pexels-photo-3869649.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="African women collaborating in an office meeting" loading="lazy"><img src="https://images.unsplash.com/photo-1758611972678-bc3b29b4718f?auto=format&fit=crop&w=900" alt="African American woman working with a colleague in an office" loading="lazy"></div>
 
 <div class="category-content">
 
@@ -985,9 +1085,8 @@ Find skilled professionals for your business and projects.
 </p>
 
 <div class="item-list">
-Graphic designers • IT technicians<br>
-Accountants • Business consultants<br>
-Photographers • Digital professionals<br>
+IT technicians • Accountants • Auditors<br>
+Business consultants • Translators<br>
 Technical support • Other specialists
 </div>
 
@@ -998,36 +1097,64 @@ Find Professionals →
 </div>
 </article>
 
-<!-- 12 PERSONAL AND CREATIVE SERVICES -->
+<!-- 12 HOME SERVICES -->
 
 <article class="category"
-data-category="personal"
-data-search="artists musicians singers entertainers event organizers events plumbers electricians caretakers private nurses private teachers home support services">
+data-category="home-services"
+data-search="home services cleaners cleaning plumbers electricians repairs handyman appliance repair caretakers private nurses private teachers gardening home support">
+
+<div class="category-collage collage-split" aria-label="African electrician working on home wiring"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900" alt="African electrician installing wiring" loading="lazy"><img src="https://images.unsplash.com/photo-1671557938187-1bfbba4c3cfa?auto=format&fit=crop&w=900" alt="Home interior" loading="lazy"></div>
+
+<div class="category-content">
+
+<h3>12. Home Services</h3>
+
+<p>
+Find help for everyday home care, repairs, and maintenance.
+</p>
+
+<div class="item-list">
+Home cleaners • Plumbers • Electricians<br>
+Handypersons • Appliance repair • Gardening<br>
+Caretakers • Tutors • Home support
+</div>
+
+<a class="category-link" href="#advertise">
+Explore Home Services →
+</a>
+
+</div>
+</article>
+
+<!-- 13 CREATIVE SERVICES -->
+
+<article class="category"
+data-category="creative-services"
+data-search="creative services creatives artists musicians singers entertainers event organizers graphic designers photographers videographers video editors content creators designers">
 
 <img
 class="category-image"
-src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900"
-alt="Live entertainment and event"
+src="https://images.unsplash.com/photo-1794309231366-ef7657bfdaa9?w=900"
+alt="Creative professional working with camera and editing equipment"
 loading="lazy"
 >
 
 <div class="category-content">
 
-<h3>12. Personal, Creative & Home Services</h3>
+<h3>13. Creative Services</h3>
 
 <p>
-Connect with creative talent and skilled service providers.
+Connect with independent creative professionals and performers.
 </p>
 
 <div class="item-list">
+Graphic designers • Photographers • Videographers<br>
 Artists • Musicians • Singers • Entertainers<br>
-Event organisers • Plumbers • Electricians<br>
-Caretakers • Private nurses • Private teachers<br>
-Home support • Other personal services
+Event organisers • Editors • Content creators
 </div>
 
 <a class="category-link" href="#advertise">
-Explore Services →
+Explore Creative Services →
 </a>
 
 </div>
@@ -1080,4 +1207,443 @@ throughout Kenya.
 <span>West Pokot</span>
 <span>Samburu</span>
 <span>Trans Nzoia</span>
-<spa
+<span>Uasin Gishu</span>
+<span>Elgeyo Marakwet</span>
+<span>Nandi</span>
+<span>Baringo</span>
+<span>Laikipia</span>
+<span>Nakuru</span>
+<span>Narok</span>
+<span>Kajiado</span>
+<span>Kericho</span>
+<span>Bomet</span>
+<span>Kakamega</span>
+<span>Vihiga</span>
+<span>Bungoma</span>
+<span>Busia</span>
+<span>Siaya</span>
+<span>Kisumu</span>
+<span>Homa Bay</span>
+<span>Migori</span>
+<span>Kisii</span>
+<span>Nyamira</span>
+<span>Nairobi</span>
+
+</div>
+</section>
+
+<section class="listing-section" id="availableListings">
+  <h2>Available Rentals</h2>
+  <p class="listing-intro">Browse current rental listings posted by KenyaRentals advertisers.</p>
+  <p id="publicListingsMessage" class="listing-empty">Loading listings…</p>
+  <div id="publicListingsGrid" class="listing-grid"></div>
+</section>
+
+<section class="verification">
+  <h2>Advertise with Confidence</h2>
+  <p>KenyaRentals is an advertising platform. Customers and advertisers contact each other directly to check availability and agree on terms.</p>
+</section>
+
+<section class="how-it-works" id="how-it-works">
+  <h2>How KenyaRentals Works</h2>
+  <div class="how-steps">
+    <article class="how-step"><h3>1. Browse free</h3><p>Customers can browse adverts and contact advertisers without a KenyaRentals fee.</p></article>
+    <article class="how-step"><h3>2. Confirm directly</h3><p>Ask the advertiser to confirm availability, price, viewing, and any rental terms. Agree and pay directly to the advertiser.</p></article>
+    <article class="how-step"><h3>3. Update the advert</h3><p>When an item or property is booked, the advertiser can mark the advert as booked in their account. Booked adverts no longer appear in public results.</p></article>
+  </div>
+  <p class="policy-note">KenyaRentals does not arrange bookings, collect rent or deposits, or verify payments between customers and advertisers. Advertisers are responsible for keeping availability and prices current.</p>
+</section>
+
+<section class="advertise" id="advertise">
+ <div class="advertise-content">
+  <h2>Advertise With KenyaRentals</h2>
+  <p>Sign in to post an advert, upload its photo, set your price, and manage availability.</p>
+  <div class="advertiser-fees" aria-label="Advertiser fees for 30 days">
+    <div class="advertiser-fee-card"><strong>KSh 200 per advert</strong><span>All service adverts, including creative and home services</span></div>
+    <div class="advertiser-fee-card"><strong>KSh 500 per advert</strong><span>Property, vehicle, equipment, and sale adverts</span></div>
+  </div>
+  <p class="advertiser-payment-note">The fee covers 30 days. Pay before publication; payment is confirmed manually before approval. There is no booking or rental commission, and online checkout is not connected yet.</p>
+  <button type="button" class="gold-button advertiser-signin-button" id="advertiseSignIn">Sign in or create an account</button>
+  <div class="advertiser-steps" aria-label="How to advertise">
+    <div class="advertiser-step"><b>1</b><span>Sign in, or choose <strong>Create an account</strong> in the form.</span></div>
+    <div class="advertiser-step"><b>2</b><span>Select <strong>Add a listing</strong>, enter the details, and upload a photo.</span></div>
+    <div class="advertiser-step"><b>3</b><span>Submit the advert. It appears publicly after the fee is paid and the advert is approved.</span></div>
+  </div>
+  <div class="listing-dashboard" id="advertiserDashboard" hidden>
+    <div class="listing-toolbar">
+      <div><h2>My listings</h2><p class="listing-intro">Create an advert, manage availability, or mark an item as booked. Advertising charges depend on listing type; see the fee schedule above.</p></div>
+      <button type="button" class="gold-button" id="newListingButton">+ Add a listing</button>
+    </div>
+    <form id="listingForm" class="listing-form" hidden>
+      <input type="hidden" id="listingId">
+      <div class="full"><label for="listingTitle">Listing title</label><input id="listingTitle" maxlength="120" required placeholder="e.g. Toyota Prado for hire in Nairobi"></div>
+      <div><label for="listingCategory">Category</label><select id="listingCategory" required><option value="">Choose category</option></select></div>
+      <div><label for="listingType">Advert type</label><select id="listingType" required><option value="rental">Rental</option><option value="service">Service</option><option value="sale">For sale</option></select></div>
+      <p id="listingFeePreview" class="policy-note full" role="status">Advertising fee: KSh 500 per advert for 30 days. Pay before publication; no booking commission.</p>
+      <div><label for="listingLocation">Town or area</label><input id="listingLocation" maxlength="120" required placeholder="e.g. Westlands"></div>
+      <div><label for="listingCounty">County</label><select id="listingCounty" required><option value="">Choose county</option><option>Nairobi</option><option>Mombasa</option><option>Kiambu</option><option>Nakuru</option><option>Kisumu</option><option>Uasin Gishu</option><option>Machakos</option><option>Other</option></select></div>
+      <div><label for="listingPrice">Price (KSh)</label><input id="listingPrice" type="number" min="0" step="1" required placeholder="e.g. 5000"></div>
+      <div><label for="listingPeriod">Price applies</label><select id="listingPeriod"><option>per day</option><option>per hour</option><option>per night</option><option>per week</option><option>per month</option><option>per job</option><option>price on request</option></select></div>
+      <div><label for="listingPhone">Phone or WhatsApp</label><input id="listingPhone" type="tel" maxlength="30" required placeholder="e.g. 07xx xxx xxx"></div>
+      <div class="full"><label for="listingPhoto">Upload a listing photo</label><input id="listingPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>Choose one JPG, PNG or WebP image, up to 5 MB. It will appear with your advert after approval.</small><input id="listingImageUrl" type="hidden"></div>
+      <div class="full"><label for="listingDescription">Description</label><small>Add a clear picture using the photo upload above, then describe what is available, key details, and any conditions.</small><textarea id="listingDescription" minlength="20" maxlength="3000" required placeholder="Describe the item, property, or service shown in your picture, including key details and conditions."></textarea></div>
+      <button class="auth-submit" id="saveListingButton" type="submit">Submit for review</button>
+      <p id="listingFormMessage" class="listing-status full" role="status" aria-live="polite"></p>
+    </form>
+    <p id="myListingsEmpty" class="listing-empty" hidden>You have not posted any listings yet.</p>
+    <div id="myListingsGrid" class="listing-grid"></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact KenyaRentals</h2>
+  <p>Find It. Verify It. Rent It.<br>Browse and contact advertisers for free.<br>Rental agreements and payments are handled directly between you and the advertiser.</p>
+</section>
+
+<footer>
+  <p>© 2026 <span>KenyaRentals</span>. All Rights Reserved.</p>
+  <p>Find It. Verify It. Rent It.</p>
+  <p>Founded by Stephen Gachiri Maina.</p>
+  <p><a href="terms.html">Terms and Conditions</a></p>
+</footer>
+
+<div class="auth-overlay" id="authOverlay" aria-hidden="true">
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button type="button" class="auth-close" id="authClose" aria-label="Close">&times;</button>
+    <h2 id="authTitle">Advertiser sign in</h2>
+    <p id="authDescription">Sign in or create an advertiser account.</p>
+    <form id="authForm">
+      <label for="authEmail">Email address</label>
+      <input id="authEmail" name="email" type="email" autocomplete="email" required>
+      <label for="authPassword">Password</label>
+      <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" required>
+      <label id="advertiserTermsConsent" hidden><input type="checkbox" required> I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</label>
+      <button class="auth-submit" type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <button type="button" class="auth-toggle" id="authToggle">Create an account</button>
+    <button type="button" class="auth-resend" id="authResend" hidden>Resend confirmation email</button>
+    <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const supabase = createClient(
+    'https://vqpmmwgvahwflwmcgteb.supabase.co',
+    'sb_publishable_g0RKyqsLj8mP6Iw79E9tag_pMwEa3nz'
+  );
+
+  const overlay = document.getElementById('authOverlay');
+  const form = document.getElementById('authForm');
+  const message = document.getElementById('authMessage');
+  const title = document.getElementById('authTitle');
+  const description = document.getElementById('authDescription');
+  const submit = document.getElementById('authSubmit');
+  const toggle = document.getElementById('authToggle');
+  const resend = document.getElementById('authResend');
+  const termsConsent = document.getElementById('advertiserTermsConsent');
+  const password = document.getElementById('authPassword');
+  const authButton = document.getElementById('authOpen');
+  const dashboard = document.getElementById('advertiserDashboard');
+  const listingForm = document.getElementById('listingForm');
+  const listingFormMessage = document.getElementById('listingFormMessage');
+  const myListingsGrid = document.getElementById('myListingsGrid');
+  const myListingsEmpty = document.getElementById('myListingsEmpty');
+  const publicListingsGrid = document.getElementById('publicListingsGrid');
+  const publicListingsMessage = document.getElementById('publicListingsMessage');
+  const listingCounty = document.getElementById('listingCounty');
+  const listingCategory = document.getElementById('listingCategory');
+  const listingFeePreview = document.getElementById('listingFeePreview');
+  let listingCategories = [];
+  for (const option of document.querySelectorAll('#countySearch option')) {
+    if (option.value && option.textContent.trim() !== 'All Counties') {
+      const countyOption = document.createElement('option');
+      countyOption.value = option.value;
+      countyOption.textContent = option.textContent;
+      listingCounty.append(countyOption);
+    }
+  }
+  let mode = 'signin';
+  let currentSession = null;
+
+  function openAuth() {
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    message.textContent = '';
+    document.getElementById('authEmail').focus();
+  }
+  function closeAuth() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+  function setMode(nextMode) {
+    mode = nextMode;
+    const registering = mode === 'signup';
+    title.textContent = registering ? 'Create advertiser account' : 'Advertiser sign in';
+    description.textContent = registering ? 'Register with your email and a password.' : 'Sign in to your advertiser account.';
+    submit.textContent = registering ? 'Create account' : 'Sign in';
+    toggle.textContent = registering ? 'Already have an account? Sign in' : 'Create an account';
+    password.autocomplete = registering ? 'new-password' : 'current-password';
+    resend.hidden = !registering;
+    termsConsent.hidden = !registering;
+    termsConsent.querySelector('input').required = registering;
+    message.textContent = '';
+  }
+  function updateAccount(session) {
+    currentSession = session;
+    authButton.textContent = session ? 'Sign out' : 'Advertiser sign in';
+    authButton.setAttribute('aria-label', session ? 'Sign out of advertiser account' : 'Advertiser sign in');
+    document.getElementById('advertiseSignIn').textContent = session ? 'Open my listings' : 'Sign in or create an account';
+    dashboard.hidden = !session;
+  }
+
+  function escapeHtml(value = '') {
+    return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+  function safeImageUrl(value) {
+    try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : ''; }
+    catch { return ''; }
+  }
+  async function loadListingCategories() {
+    const { data, error } = await supabase.from('categories').select('id,name,slug').order('name');
+    if (error) return error;
+    listingCategories = data || [];
+    listingCategory.innerHTML = '<option value="">Choose category</option>' + listingCategories.map(item => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`).join('');
+    return null;
+  }
+  function renderListing(listing, mine = false) {
+    const categoryName = listingCategories.find(item => item.id === listing.category_id)?.name || '';
+    const typeLabel = ({ rental: 'Rental', service: 'Service', sale: 'For sale' })[listing.listing_type] || '';
+    const editable = listing.status === 'pending' && !listing.verified;
+    const reviewLabel = listing.status === 'approved' ? 'Approved and visible' : listing.status === 'rejected' ? 'Rejected' : listing.status === 'suspended' ? 'Suspended' : 'Pending review';
+    const booked = listing.booking_status === 'booked';
+    const waNumber = String(listing.whatsapp_number || listing.contact_phone || '').replace(/\D/g, '');
+    const waMessage = encodeURIComponent(`Hi, I found your advert for ${listing.title} on KenyaRentals. Is it still available? Please confirm the price and terms directly with me.`);
+    const imageUrl = safeImageUrl(listing.image_url || '');
+    return `<article class="listing-card">${imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(listing.title)}" loading="lazy">` : ''}<div class="listing-card-body"><h3>${escapeHtml(listing.title)}</h3><p class="listing-meta">${escapeHtml(typeLabel)} · ${escapeHtml(categoryName)} · ${escapeHtml(listing.location || listing.county || '')} · KSh ${Number(listing.price || 0).toLocaleString('en-KE')} ${escapeHtml(listing.price_period || '')}</p><p class="listing-description">${escapeHtml(listing.description)}</p><p>Contact advertiser: <a href="tel:${escapeHtml(listing.contact_phone)}">${escapeHtml(listing.contact_phone)}</a>${waNumber ? ` · <a href="https://wa.me/${escapeHtml(waNumber)}?text=${waMessage}">Ask about availability on WhatsApp</a>` : ''}</p>${mine ? `<p class="listing-meta">${reviewLabel}${booked ? ' · Marked booked' : ''}</p><div class="listing-actions">${editable ? `<button type="button" data-listing-action="edit" data-listing-id="${escapeHtml(listing.id)}">Edit</button>` : ''}${listing.status === 'approved' ? `<button type="button" data-listing-action="booking-status" data-booked="${booked ? 'true' : 'false'}" data-listing-id="${escapeHtml(listing.id)}">${booked ? 'Mark available' : 'Mark as booked'}</button>` : ''}<button type="button" data-listing-action="delete" data-listing-id="${escapeHtml(listing.id)}">Remove advert</button></div>` : ''}</div></article>`;
+  }
+  async function loadPublicListings() {
+    const { data, error } = await supabase.from('listings').select('id,title,category_id,listing_type,location,county,description,price,currency,price_period,contact_phone,whatsapp_number,image_url,status,verified,booking_status,created_at').eq('status', 'approved').eq('booking_status', 'available').order('created_at', { ascending: false });
+    if (error) { publicListingsMessage.textContent = 'We could not load rental adverts right now. Please try again later.'; return; }
+    publicListingsGrid.innerHTML = (data || []).map(item => renderListing(item)).join('');
+    publicListingsMessage.hidden = Boolean(data?.length);
+    if (!data?.length) publicListingsMessage.textContent = 'No rental adverts have been posted yet.';
+  }
+  async function loadMyListings() {
+    if (!currentSession) return;
+    dashboard.hidden = false;
+    const { data, error } = await supabase.from('listings').select('id,title,category_id,listing_type,location,county,description,price,currency,price_period,contact_phone,whatsapp_number,image_url,status,verified,booking_status,created_at').eq('advertiser_id', currentSession.user.id).order('created_at', { ascending: false });
+    if (error) { myListingsEmpty.hidden = false; myListingsEmpty.textContent = 'We could not load your adverts right now. Please try again.'; myListingsGrid.innerHTML = ''; return; }
+    myListingsGrid.innerHTML = (data || []).map(item => renderListing(item, true)).join('');
+    myListingsEmpty.hidden = Boolean(data?.length);
+  }
+  function resetListingForm() {
+    listingForm.reset();
+    document.getElementById('listingId').value = '';
+    listingFormMessage.textContent = '';
+    document.getElementById('saveListingButton').textContent = 'Submit for review';
+  }
+  function updateListingFeePreview() {
+    const serviceListing = document.getElementById('listingType').value === 'service';
+    listingFeePreview.innerHTML = serviceListing
+      ? '<strong>Advertising fee: KSh 200 per service advert, including creative and home services, for 30 days.</strong> Pay before publication; no booking commission.'
+      : '<strong>Advertising fee: KSh 500 per property, vehicle, equipment, or sale advert for 30 days.</strong> Pay before publication; no booking commission.';
+  }
+  document.getElementById('listingType').addEventListener('change', updateListingFeePreview);
+  updateListingFeePreview();
+  document.getElementById('newListingButton').addEventListener('click', () => {
+    resetListingForm();
+    listingForm.hidden = false;
+    document.getElementById('listingTitle').focus();
+  });
+  listingForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!currentSession) { listingFormMessage.textContent = 'Please sign in again to post a listing.'; return; }
+    const listingId = document.getElementById('listingId').value;
+    const photoInput = document.getElementById('listingPhoto');
+    const photo = photoInput.files[0];
+    if (photo && (!['image/jpeg', 'image/png', 'image/webp'].includes(photo.type) || photo.size > 5 * 1024 * 1024)) {
+      listingFormMessage.textContent = 'Choose a JPG, PNG or WebP image no larger than 5 MB.';
+      return;
+    }
+    let imageUrl = document.getElementById('listingImageUrl').value || null;
+    if (photo) {
+      const safeName = photo.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+      const imagePath = `${currentSession.user.id}/${crypto.randomUUID()}-${safeName}`;
+      listingFormMessage.textContent = 'Uploading your photo…';
+      const { error: uploadError } = await supabase.storage.from('listing-images').upload(imagePath, photo, { contentType: photo.type, cacheControl: '3600', upsert: false });
+      if (uploadError) { listingFormMessage.textContent = uploadError.message; return; }
+      imageUrl = supabase.storage.from('listing-images').getPublicUrl(imagePath).data.publicUrl;
+    }
+    const payload = {
+      title: document.getElementById('listingTitle').value.trim(),
+      category_id: document.getElementById('listingCategory').value,
+      listing_type: document.getElementById('listingType').value,
+      location: document.getElementById('listingLocation').value.trim(),
+      county: document.getElementById('listingCounty').value,
+      country: 'Kenya',
+      description: document.getElementById('listingDescription').value.trim(),
+      price: document.getElementById('listingPrice').value ? Number(document.getElementById('listingPrice').value) : null,
+      currency: 'KES',
+      price_period: document.getElementById('listingPeriod').value,
+      contact_phone: document.getElementById('listingPhone').value.trim(),
+      whatsapp_number: document.getElementById('listingPhone').value.trim(),
+      image_url: imageUrl,
+      status: 'pending',
+      verified: false
+    };
+    const saveButton = document.getElementById('saveListingButton');
+    saveButton.disabled = true;
+    listingFormMessage.textContent = 'Saving your listing…';
+    const result = listingId
+      ? await supabase.from('listings').update(payload).eq('id', listingId).eq('advertiser_id', currentSession.user.id)
+      : await supabase.from('listings').insert({ ...payload, advertiser_id: currentSession.user.id });
+    saveButton.disabled = false;
+    if (result.error) { listingFormMessage.textContent = result.error.message; return; }
+    resetListingForm();
+    const serviceFee = payload.listing_type === 'service' ? 'KSh 200' : 'KSh 500';
+    listingFormMessage.textContent = 'Your advert is pending review. The 30-day advertising fee is ' + serviceFee + '; payment must be confirmed before approval. KenyaRentals will provide M-Pesa instructions manually.';
+    await Promise.all([loadMyListings(), loadPublicListings()]);
+  });
+  myListingsGrid.addEventListener('click', async event => {
+    const button = event.target.closest('[data-listing-action]');
+    if (!button || !currentSession) return;
+    const id = button.dataset.listingId;
+    const { data: listing, error: lookupError } = await supabase.from('listings').select('*').eq('id', id).eq('advertiser_id', currentSession.user.id).single();
+    if (lookupError) { listingFormMessage.textContent = lookupError.message; return; }
+    if (button.dataset.listingAction === 'booking-status') {
+      const nextStatus = button.dataset.booked === 'true' ? 'available' : 'booked';
+      button.disabled = true;
+      const { error } = await supabase.rpc('set_listing_booking_status', { p_listing_id: id, p_booking_status: nextStatus });
+      button.disabled = false;
+      if (error) { listingFormMessage.textContent = error.message; return; }
+      listingFormMessage.textContent = nextStatus === 'booked' ? 'Advert marked as booked and hidden from public results.' : 'Advert marked available and shown in public results after approval.';
+      await Promise.all([loadMyListings(), loadPublicListings()]);
+    } else if (button.dataset.listingAction === 'edit') {
+      document.getElementById('listingId').value = listing.id;
+      document.getElementById('listingTitle').value = listing.title;
+      document.getElementById('listingCategory').value = listing.category_id || '';
+      document.getElementById('listingType').value = listing.listing_type || 'rental';
+      document.getElementById('listingLocation').value = listing.location || '';
+      document.getElementById('listingCounty').value = listing.county;
+      document.getElementById('listingPrice').value = listing.price;
+      document.getElementById('listingPeriod').value = listing.price_period;
+      document.getElementById('listingPhone').value = listing.contact_phone;
+      document.getElementById('listingImageUrl').value = listing.image_url || '';
+      document.getElementById('listingDescription').value = listing.description;
+      document.getElementById('saveListingButton').textContent = 'Save changes';
+      listingForm.hidden = false;
+      listingForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (button.dataset.listingAction === 'delete' && window.confirm('Delete this listing? This cannot be undone.')) {
+      const { error } = await supabase.from('listings').delete().eq('id', id).eq('advertiser_id', currentSession.user.id);
+      if (error) listingFormMessage.textContent = error.message;
+      else await Promise.all([loadMyListings(), loadPublicListings()]);
+    }
+  });
+
+  document.getElementById('authOpen').addEventListener('click', async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      const { error } = await supabase.auth.signOut();
+      if (error) window.alert(error.message);
+      return;
+    }
+    openAuth();
+  });
+  document.getElementById('advertiseSignIn').addEventListener('click', async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      updateAccount(session);
+      await loadMyListings();
+      dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      setMode('signup');
+      openAuth();
+    }
+  });
+  document.getElementById('authClose').addEventListener('click', closeAuth);
+  overlay.addEventListener('click', event => { if (event.target === overlay) closeAuth(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAuth(); });
+  toggle.addEventListener('click', () => setMode(mode === 'signin' ? 'signup' : 'signin'));
+
+  resend.addEventListener('click', async () => {
+    const email = document.getElementById('authEmail').value.trim();
+    if (!email) {
+      message.textContent = 'Enter your email address first.';
+      document.getElementById('authEmail').focus();
+      return;
+    }
+    resend.disabled = true;
+    message.textContent = 'Requesting another confirmation email…';
+    try {
+      const { error } = await supabase.auth.resend({ type: 'signup', email });
+      message.textContent = error
+        ? error.message
+        : 'Supabase accepted the resend request. Check your inbox and spam folder.';
+    } catch (error) {
+      message.textContent = error.message || 'Could not request another email. Please try again.';
+    } finally {
+      resend.disabled = false;
+    }
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    message.textContent = 'Please wait…';
+    const email = document.getElementById('authEmail').value.trim();
+    const passwordValue = password.value;
+    const result = mode === 'signup'
+      ? await supabase.auth.signUp({ email, password: passwordValue })
+      : await supabase.auth.signInWithPassword({ email, password: passwordValue });
+    submit.disabled = false;
+    if (result.error) {
+      message.textContent = result.error.message;
+      return;
+    }
+    if (mode === 'signup' && !result.data.session) {
+      message.textContent = 'Check your email to confirm your account, then sign in.';
+      return;
+    }
+    message.textContent = 'You are signed in.';
+    updateAccount(result.data.session);
+    closeAuth();
+    await loadMyListings();
+  });
+
+  supabase.auth.onAuthStateChange((_event, session) => updateAccount(session));
+  const { data: { session } } = await supabase.auth.getSession();
+  updateAccount(session);
+  const categoryError = await loadListingCategories();
+  if (categoryError) publicListingsMessage.textContent = 'We could not load rental categories right now.';
+  await loadPublicListings();
+  if (session) await loadMyListings();
+
+  const search = document.getElementById('categorySearch');
+  const categorySelect = document.getElementById('categorySelect');
+  const countySelect = document.getElementById('countySearch');
+  const cards = [...document.querySelectorAll('#categoryGrid .category[data-category]')];
+  function filterCategories() {
+    const term = search.value.trim().toLowerCase();
+    const category = categorySelect.value;
+    let visible = 0;
+    for (const card of cards) {
+      const matchesTerm = !term || `${card.dataset.search || ''} ${card.textContent}`.toLowerCase().includes(term);
+      const matchesCategory = !category || card.dataset.category === category;
+      const matchesCounty = !countySelect.value || (card.dataset.county || '').toLowerCase() === countySelect.value.toLowerCase();
+      const show = matchesTerm && matchesCategory && matchesCounty;
+      card.hidden = !show;
+      if (show) visible++;
+    }
+    const noResults = document.getElementById('noResults');
+    noResults.style.display = visible ? 'none' : 'block';
+  }
+  search.addEventListener('input', filterCategories);
+  categorySelect.addEventListener('change', filterCategories);
+  countySelect.addEventListener('change', filterCategories);
+</script>
+
+</body>
+</html>
